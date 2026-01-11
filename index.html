@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AULUNG PROJECT</title>
+    <link rel="icon" type="image/png" href="/logo1.png?v=2">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    animation: { 'float': 'float 6s ease-in-out infinite' },
+                    keyframes: { float: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-10px)' } } }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root { --accent: #3b82f6; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .bg-mesh {
+            background-color: #f8fafc;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,0) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(225,39%,30%,0) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(339,49%,30%,0) 0, transparent 50%);
+        }
+        .dark .bg-mesh {
+            background-color: #09090b;
+        }
+        
+        .accent-text { color: var(--accent); }
+        .accent-bg { background-color: var(--accent); }
+    </style>
+</head>
+<body class="bg-mesh text-slate-800 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <main class="w-full max-w-5xl mx-auto px-4 py-8 md:py-16 grow">
+        
+        <header class="relative mb-12">
+            <div class="absolute inset-0 bg-gradient-to-r from-blue-100 to-purple-100 dark:from-slate-800 dark:to-slate-900 rounded-[2.5rem] -z-10 blur-xl opacity-60 h-48 w-full top-10"></div>
+            
+            <div class="bg-white/40 dark:bg-zinc-900/40 backdrop-blur-xl border border-white/50 dark:border-white/10 rounded-[2.5rem] p-8 md:p-12 shadow-2xl relative overflow-hidden">
+                
+                <div class="absolute top-4 right-4 flex gap-3 z-20">
+                    <div class="relative group">
+                        <input type="color" id="color-picker-input" value="#3b82f6" class="absolute inset-0 opacity-0 cursor-pointer w-full h-full z-10">
+                        <div id="color-display" class="w-10 h-10 rounded-full bg-blue-500 shadow-lg ring-2 ring-white dark:ring-zinc-700 transform transition-transform group-hover:scale-110 flex items-center justify-center">
+                            <i class="fa-solid fa-palette text-white text-xs drop-shadow-md"></i>
+                        </div>
+                    </div>
+
+                    <button id="theme-toggle" class="w-10 h-10 rounded-full bg-white dark:bg-zinc-800 shadow-lg text-slate-600 dark:text-yellow-400 flex items-center justify-center hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </div>
+
+                <div class="flex flex-col md:flex-row items-center gap-8 relative z-10">
+                    <div class="relative inline-block hover:scale-105 transition-transform duration-300">
+                        <img id="profile-img" src="" 
+                            class="w-32 h-32 md:w-40 md:h-40 rounded-full object-cover shadow-2xl border-[6px] border-white dark:border-zinc-800 bg-gray-200">
+                        
+                        <div class="absolute bottom-2 right-2 md:bottom-3 md:right-3 w-8 h-8 md:w-10 md:h-10 text-white rounded-full flex items-center justify-center border-4 border-white dark:border-zinc-900 shadow-sm"
+                            style="background-color: var(--accent);">
+                            <i class="fa-solid fa-check text-sm md:text-base"></i>
+                        </div>
+                    </div>
+
+                    <div class="text-center md:text-left">
+                        <div id="profile-loc" class="inline-flex items-center px-3 py-1 rounded-full bg-white/50 dark:bg-black/30 border border-black/5 text-xs font-semibold mb-3 backdrop-blur-sm">
+                            ID
+                        </div>
+                        <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-2">
+                            <span id="title-prefix"></span>
+                            <span id="title-suffix" class="accent-text transition-colors"></span>
+                        </h1>
+                        <p id="profile-desc" class="text-sm text-slate-500 dark:text-slate-400 font-medium max-w-lg"></p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div id="main-content" class="space-y-2">
+            </div>
+
+    </main>
+
+    <footer class="w-full mt-auto py-8 border-t border-slate-200/60 dark:border-white/5">
+        <div class="max-w-5xl mx-auto px-4 text-center">
+            
+            <div class="mb-4">
+               <span class="w-8 h-1 rounded-full bg-slate-200 dark:bg-slate-800 inline-block"></span>
+            </div>
+
+            <p class="text-sm font-medium text-slate-600 dark:text-slate-400 mb-2">
+                &copy; <span id="current-year"></span> Iktiar Ramadani
+                <span class="mx-2 text-slate-300 dark:text-slate-700">|</span>
+                <a href="https://masdan.vercel.app" 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   class="group relative inline-flex items-center gap-1 text-[var(--accent)] hover:text-slate-900 dark:hover:text-white transition-colors font-bold tracking-wide">
+                   Masdan
+                   <i class="fa-solid fa-arrow-right -rotate-45 text-[10px] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+                </a>
+            </p>
+
+            <div class="text-xs text-slate-400 dark:text-slate-600 flex flex-col md:flex-row justify-center gap-1 md:gap-3">
+                <p>Designed, developed, and maintained by me.</p>
+                <span class="hidden md:block">•</span>
+                <p>All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
